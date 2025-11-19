@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useSearch } from '../contexts/SearchContext';
 import { useAdmin } from '../contexts/AdminContext';
@@ -11,8 +10,13 @@ const DashboardPage = () => {
   const { data, updateData } = useData();
   const { dashboardWidgets: widgets } = data;
 
+  // User management is now handled directly in the AdminPanel with Firestore,
+  // so we no longer need to fetch or pass user data from this page.
   const dataSources = [
       { name: 'Dashboard Widgets', data: widgets, onSave: (newData: any) => updateData('dashboardWidgets', newData) },
+      // The 'User Management' source is just a placeholder to show the option in the AdminPanel.
+      // The UserManagement component inside AdminPanel fetches its own data.
+      { name: 'User Management', data: null }
   ];
 
   const filteredWidgets = widgets.filter(widget =>

@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "A modern, professional admin dashboard application with a dark mode theme, sidebar navigation, and header. It simulates a multi-page experience with mock authentication.",
   "dependencies": {
+    "@barba/core": "^2.10.3",
     "@google/genai": "^1.30.0",
     "@hello-pangea/dnd": "16.6.0",
+    "firebase": "^12.6.0",
+    "gsap": "^3.13.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "6.23.1"

@@ -68,6 +68,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, onLogout }) => {
 
   return (
     <div className="flex h-screen bg-background">
+      <div className="transition-overlay"></div>
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* New top bar area */}
@@ -126,7 +127,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, onLogout }) => {
           </div>
         </div>
         
-        <main className={`flex-1 overflow-x-hidden overflow-y-auto bg-background px-4 md:px-10 pb-24 md:pb-10 transition-all duration-300`}>
+        <main className={`flex-1 overflow-hidden bg-background px-4 md:px-10 pb-24 md:pb-10 transition-all duration-300`}>
           {children}
         </main>
       </div>

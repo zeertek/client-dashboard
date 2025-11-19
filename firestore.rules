@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // By default, deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Allow authenticated users to read the list of users
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      // Allow users to create their own user document
+      allow create: if request.auth.uid == userId;
+      // Allow an admin to update the status of a user to 'approved'
+      allow update: if request.auth.uid == "yDyb0gvkKyMKPmTzqesdBXJOj1j2" && request.resource.data.status == 'approved';
+    }
+  }
+}

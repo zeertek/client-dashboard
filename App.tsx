@@ -33,6 +33,8 @@ import BrandDetailPage from './pages/BrandDetailPage';
 import CalendarPage from './pages/CalendarPage';
 import BrandAssetCreatorPage from './pages/BrandAssetCreatorPage';
 import ProjectLayout from './components/layout/ProjectLayout';
+import BarbaWrapper from './components/BarbaWrapper';
+import './styles/transitions.css';
 
 
 function App() {
@@ -59,46 +61,48 @@ function App() {
             <TimerProvider>
               <SearchProvider>
                 <MainLayout onLogout={handleLogout}>
-                  <Routes>
-                    <Route path="/" element={<DashboardPage />} />
-                    <Route path="/dashboard" element={<DashboardPage />} />
-                    <Route path="/brands" element={<BrandsPage />} />
-                    <Route path="/brands/:brandId" element={<BrandDetailPage />} />
-                    <Route path="/projects" element={<ProjectsPage />} />
+                  <BarbaWrapper>
+                    <Routes>
+                      <Route path="/" element={<DashboardPage />} />
+                      <Route path="/dashboard" element={<DashboardPage />} />
+                      <Route path="/brands" element={<BrandsPage />} />
+                      <Route path="/brands/:brandId" element={<BrandDetailPage />} />
+                      <Route path="/projects" element={<ProjectsPage />} />
 
-                    {/* Unified Project Layout */}
-                    <Route element={<ProjectLayout />}>
-                      <Route path="/board/:boardId" element={<ProjectBoardPage />} />
-                      <Route path="/projects/:projectId/roadmap" element={<RoadmapPage />} />
-                    </Route>
-                    
-                    <Route path="/payments" element={<PaymentsPage />} />
-                    <Route path="/payments/invoice/new" element={<CreateInvoicePage />} />
-                    <Route path="/calendar" element={<CalendarPage />} />
-                    <Route path="/brand-asset-creator" element={<BrandAssetCreatorPage />} />
-                    {/* Add route for new estimate page later */}
-                    <Route path="/feedback" element={<FeedbackPage />} />
-                    <Route path="/feedback/:projectId" element={<FeedbackProjectDetailPage />} />
-                    
-                    {/* List pages for each feedback type */}
-                    <Route path="/feedback/:projectId/mockups" element={<FeedbackMockupsPage />} />
-                    <Route path="/feedback/:projectId/websites" element={<FeedbackWebsitesPage />} />
-                    <Route path="/feedback/:projectId/videos" element={<FeedbackVideosPage />} />
+                      {/* Unified Project Layout */}
+                      <Route element={<ProjectLayout />}>
+                        <Route path="/board/:boardId" element={<ProjectBoardPage />} />
+                        <Route path="/projects/:projectId/roadmap" element={<RoadmapPage />} />
+                      </Route>
+                      
+                      <Route path="/payments" element={<PaymentsPage />} />
+                      <Route path="/payments/invoice/new" element={<CreateInvoicePage />} />
+                      <Route path="/calendar" element={<CalendarPage />} />
+                      <Route path="/brand-asset-creator" element={<BrandAssetCreatorPage />} />
+                      {/* Add route for new estimate page later */}
+                      <Route path="/feedback" element={<FeedbackPage />} />
+                      <Route path="/feedback/:projectId" element={<FeedbackProjectDetailPage />} />
+                      
+                      {/* List pages for each feedback type */}
+                      <Route path="/feedback/:projectId/mockups" element={<FeedbackMockupsPage />} />
+                      <Route path="/feedback/:projectId/websites" element={<FeedbackWebsitesPage />} />
+                      <Route path="/feedback/:projectId/videos" element={<FeedbackVideosPage />} />
 
-                    {/* Specific Detail "Dashboard" pages */}
-                    <Route path="/feedback/:projectId/mockups/:mockupId" element={<FeedbackMockupDetailPage />} />
-                    <Route path="/feedback/:projectId/websites/:websiteId" element={<FeedbackWebsiteDetailPage />} />
-                    <Route path="/feedback/:projectId/videos/:videoId" element={<FeedbackVideoDetailPage />} />
+                      {/* Specific Detail "Dashboard" pages */}
+                      <Route path="/feedback/:projectId/mockups/:mockupId" element={<FeedbackMockupDetailPage />} />
+                      <Route path="/feedback/:projectId/websites/:websiteId" element={<FeedbackWebsiteDetailPage />} />
+                      <Route path="/feedback/:projectId/videos/:videoId" element={<FeedbackVideoDetailPage />} />
 
-                    {/* The actual feedback/commenting page */}
-                    <Route path="/feedback/:projectId/:itemType/:itemId" element={<FeedbackItemPage />} />
-                    <Route path="/moodboards" element={<MoodboardsPage />} />
-                    <Route path="/moodboards/:projectId" element={<ProjectMoodboardsPage />} />
-                    <Route path="/moodboard/:moodboardId" element={<MoodboardCanvasPage />} />
-                    <Route path="/profile" element={<ProfilePage />} />
-                    <Route path="/settings" element={<SettingsPage />} />
-                    <Route path="*" element={<Navigate to="/" />} />
-                  </Routes>
+                      {/* The actual feedback/commenting page */}
+                      <Route path="/feedback/:projectId/:itemType/:itemId" element={<FeedbackItemPage />} />
+                      <Route path="/moodboards" element={<MoodboardsPage />} />
+                      <Route path="/moodboards/:projectId" element={<ProjectMoodboardsPage />} />
+                      <Route path="/moodboard/:moodboardId" element={<MoodboardCanvasPage />} />
+                      <Route path="/profile" element={<ProfilePage />} />
+                      <Route path="/settings" element={<SettingsPage />} />
+                      <Route path="*" element={<Navigate to="/" />} />
+                    </Routes>
+                  </BarbaWrapper>
                 </MainLayout>
               </SearchProvider>
             </TimerProvider>
