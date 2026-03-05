@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 import { RoadmapItem, Task } from '../types';
@@ -46,12 +46,20 @@ const RoadmapPage = () => {
 
     const project = projects.find(p => p.id === projectId);
     
-    // Non-memoized calculations to fix update bugs
-    const roadmapItems = data.roadmapItems.filter(item => item.projectId === projectId);
-    const projectBoardIds = data.boards.filter(b => b.projectId === projectId).map(b => b.id);
-    const projectTasks = data.tasks.filter(t => projectBoardIds.includes(t.boardId));
+    // Memoized calculations to fix update bugs
+    const roadmapItems = useMemo(() => {
+        return data.roadmapItems.filter(item => item.projectId === projectId);
+    }, [data.roadmapItems, projectId]);
+
+    const projectBoardIds = useMemo(() => {
+        return data.boards.filter(b => b.projectId === projectId).map(b => b.id);
+    }, [data.boards, projectId]);
+
+    const projectTasks = useMemo(() => {
+        return data.tasks.filter(t => projectBoardIds.includes(t.boardId));
+    }, [data.tasks, projectBoardIds]);
     
-    const tasksByRoadmapItem = (() => {
+    const tasksByRoadmapItem = useMemo(() => {
         const map = new Map<string, Task[]>();
         roadmapItems.forEach(item => {
             let tasksForItem = projectTasks.filter(task => task.roadmapItemId === item.id);
@@ -82,9 +90,9 @@ const RoadmapPage = () => {
             map.set(item.id, tasksForItem);
         });
         return map;
-    })();
+    }, [roadmapItems, projectTasks]);
 
-    const calculatedDateRange = (() => {
+    const calculatedDateRange = useMemo(() => {
         if (roadmapItems.length > 0) {
             const startDates = roadmapItems.map(i => new Date(i.startDate).getTime());
             const endDates = roadmapItems.map(i => new Date(i.endDate).getTime());
@@ -105,7 +113,7 @@ const RoadmapPage = () => {
                 end: oneMonthLater.toISOString().split('T')[0]
             };
         }
-    })();
+    }, [roadmapItems]);
 
     const projectStartDate = overrideDates.start ?? calculatedDateRange.start;
     const projectEndDate = overrideDates.end ?? calculatedDateRange.end;
