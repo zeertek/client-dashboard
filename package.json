@@ -15,7 +15,8 @@
   "devDependencies": {
     "@types/node": "^24.10.1",
     "@vitejs/plugin-react": "^4.2.1",
-    "vite": "^5.2.8"
+    "vite": "^5.2.8",
+    "vitest": "^4.0.18"
   },
   "scripts": {
     "dev": "vite",
